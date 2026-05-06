@@ -30,8 +30,7 @@ function Counter({ to, suffix = "", duration = 1.8 }) {
 
 const stats = [
   { value: 1200, suffix: "+", label: "Active Members" },
-  { value: 27, suffix: "", label: "Certified Coaches" },
-  { value: 60, suffix: "min", label: "Per Session" },
+  { value: 6, suffix: "", label: "Certified Coaches" },
   { value: 365, suffix: "", label: "Days Open" },
 ];
 
@@ -41,7 +40,7 @@ export default function Stats() {
       className="relative bg-[#0a0a0a] py-20 md:py-28 border-y border-white/10"
       data-testid="stats-section"
     >
-      <div className="max-w-[1400px] mx-auto px-6 md:px-10 grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-10 grid grid-cols-3 gap-10 md:gap-6">
         {stats.map((s, i) => (
           <motion.div
             key={s.label}
