@@ -1,0 +1,82 @@
+{
+  "theme": "dark",
+  "archetype": "2 (Performance Pro)",
+  "vibe": "Gritty, cinematic, brutalist, high-end strength gym.",
+  "typography": {
+    "display": "Bebas Neue",
+    "body": "Manrope",
+    "rationale": "Bebas Neue offers a brutalist, high-impact, athletic feel perfect for a gritty strength gym. Manrope provides clean, geometric readability for data and body copy.",
+    "scale": {
+      "h1": "text-6xl md:text-8xl lg:text-[10vw] leading-[0.85] tracking-tighter uppercase",
+      "h2": "text-4xl md:text-6xl leading-none tracking-tight uppercase",
+      "h3": "text-2xl md:text-3xl leading-tight uppercase",
+      "body": "text-base md:text-lg leading-relaxed text-neutral-300",
+      "label": "text-xs tracking-[0.2em] uppercase text-neutral-400 font-bold"
+    }
+  },
+  "colors": {
+    "background": "#0A0A0A",
+    "surface": "#141414",
+    "surface_glass": "rgba(20, 20, 20, 0.7)",
+    "primary_accent": "#E50914",
+    "primary_accent_hover": "#C91414",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#A3A3A3",
+    "border": "#262626"
+  },
+  "motion": {
+    "hero_video": "Scrub-on-scroll using Framer Motion's useScroll hooked into the HTML5 video element's currentTime. The section MUST be pinned (sticky top-0 h-screen) while the user scrolls through a tall container, mapping the scroll progress to video duration.",
+    "parallax": "Use useTransform to map scroll progress to translateY, creating layered floating text overlays over the pinned video.",
+    "text_reveal": "Staggered line-by-line reveal using motion.div overflow-hidden wrappers and Y-axis translation (100% to 0).",
+    "magnetic_hover": "Framer Motion mapped to mouse coordinates for subtle x/y displacement of elements (Coach cards).",
+    "scroll_smooth": "MANDATORY: Install and use Lenis for premium momentum scrolling."
+  },
+  "layout_and_sections": {
+    "navigation": "Fixed header with crystal glassmorphism (backdrop-blur-xl bg-black/50), subtle 1px border-b border-white/10. Implement hide-on-scroll-down, reveal-on-scroll-up.",
+    "hero": "Pinned 100vh section. Video covers the background with a max bg-black/40 overlay. Massive '1H FITNESS' typography overlapping, tracking scroll progress to scale up or fade out.",
+    "pillars": "Sticky horizontal scroll section or overlapping stacked cards detailing 'Strength, Conditioning, Mobility, Hybrid'.",
+    "coaches": "CSS Grid (1 col mobile, 3 col desktop) of Coach profiles. Magnetic hover with grayscale-to-color transition on hover.",
+    "pricing": "Cardless or flat geometric cards. Deep dark surface (#141414) with subtle white/10 borders. The highlighted 'Pro' tier should feature a red top border or red glow.",
+    "testimonials": "Infinite Marquee (using react-fast-marquee). High contrast text, minimal UI.",
+    "join_form": "Split screen layout: Left side gritty gym imagery, Right side backend-connected lead capture form. Floating labels, minimalist inputs with red focus borders."
+  },
+  "components": {
+    "buttons": "Brutalist, zero or minimal border-radius. Red background, white text. Scale down slightly (0.98) on click.",
+    "form_inputs": "Shadcn based but highly customized. Flat, dark mode inputs. border-b-2 border-white/20, bg-transparent. Focus state highlights border-b with primary red.",
+    "cards": "Sharp edges, flat surfaces, 1px solid stroke (border-white/10) instead of soft shadows."
+  },
+  "media": {
+    "hero_video": "https://customer-assets.emergentagent.com/job_ea0ad2e6-21ed-4669-9a48-2064901b71a4/artifacts/83mnfajh_deadlift-scroll.mp4",
+    "images": [
+      {
+        "category": "pillars",
+        "url": "https://images.unsplash.com/photo-1740389790146-be99a9a2d7e1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwxfHxneW0lMjBjaGFsayUyMGhhbmRzfGVufDB8fHx8MTc3ODA2MTA2Nnww&ixlib=rb-4.1.0&q=85",
+        "description": "Black and white chalk hands for Strength pillar"
+      },
+      {
+        "category": "pillars",
+        "url": "https://images.unsplash.com/photo-1672344048213-76b6e77304bd?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHxiYXJiZWxsJTIwY2xvc2UlMjB1cCUyMGRhcmt8ZW58MHx8fHwxNzc4MDYxMDY2fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Barbell close up for Conditioning/Hybrid pillar"
+      },
+      {
+        "category": "join_form_split",
+        "url": "https://images.pexels.com/photos/13106627/pexels-photo-13106627.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Woman lifting a barbell in a dimly lit gym"
+      },
+      {
+        "category": "coaches",
+        "url": "https://images.unsplash.com/photo-1693214674472-dac7fbc2410d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxhdGhsZXRlJTIwdHJhaW5pbmclMjBkYXJrJTIwZ3ltfGVufDB8fHx8MTc3ODA2MTA2Nnww&ixlib=rb-4.1.0&q=85",
+        "description": "Gritty shirtless athlete holding camera, for head coach profile"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install 'lucide-react' for icons.",
+    "Install '@studio-freight/react-lenis' for smooth scrolling.",
+    "Install 'framer-motion' for all animations, specifically the scrub-on-scroll logic.",
+    "Load Google Fonts: 'Bebas Neue' and 'Manrope'.",
+    "For the hero scroll video, use a standard <video> element inside a position: sticky full-height container. Use Framer Motion's useScroll mapped to the video's duration to update the video.currentTime inside a requestAnimationFrame loop or useMotionValueEvent.",
+    "Ensure the contact form handles a simulated backend post and includes standard input fields: name, email, phone, goal.",
+    "MANDATORY: Add 'data-testid' attributes to all interactive elements, buttons, links, form inputs, and key sections (e.g., data-testid='hero-video', data-testid='join-form-submit')."
+  ]
+}
