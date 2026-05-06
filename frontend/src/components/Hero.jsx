@@ -79,30 +79,26 @@ export default function Hero() {
           as="h1"
           mode="words"
           stagger={0.08}
+          data-testid="hero-title"
           className="font-display text-white leading-[0.82] uppercase pointer-events-none"
         >
-          <span
-            className="block"
-            style={{ fontSize: "clamp(64px, 14vw, 220px)" }}
-            data-testid="hero-title"
-          >
-            Forge Iron
-          </span>
+          Forge Iron
         </Reveal>
         <Reveal
-          as="div"
+          as="h1"
           mode="words"
           stagger={0.08}
           delay={0.3}
-          className="font-display text-[#e50914] leading-[0.82] uppercase pointer-events-none"
+          className="font-display text-[#e50914] leading-[0.82] uppercase pointer-events-none mt-1"
         >
-          <span
-            className="block"
-            style={{ fontSize: "clamp(64px, 14vw, 220px)" }}
-          >
-            Will.
-          </span>
+          Will.
         </Reveal>
+
+        <style>{`
+          [data-testid='hero-title'], [data-testid='hero-title'] + h1 {
+            font-size: clamp(64px, 14vw, 220px);
+          }
+        `}</style>
 
         <Reveal
           as="p"

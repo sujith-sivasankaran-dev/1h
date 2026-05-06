@@ -3,8 +3,13 @@ import { motion, useInView } from "framer-motion";
 
 /**
  * Reveal — line / char / block reveal helper.
- * mode: "lines" (default), "chars", "words", "block"
- * delay in seconds
+ * mode:
+ *   - "block" (default): fade+translate the children as one unit
+ *   - "chars" / "words": requires a string child; staggers characters / words
+ * If mode is chars/words and children isn't a string, it falls back to block reveal.
+ *
+ * IMPORTANT: All motion wrappers use <span> (inline-block) so Reveal is valid
+ * inside phrasing elements like <p>, <h1>..<h6>, <a>.
  */
 export default function Reveal({
   children,
@@ -15,18 +20,24 @@ export default function Reveal({
   stagger = 0.04,
   className = "",
   once = true,
+  ...rest
 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once, margin: "-10% 0px -10% 0px" });
 
-  if (mode === "chars" || mode === "words") {
-    const text = typeof children === "string" ? children : "";
-    const parts = mode === "chars" ? Array.from(text) : text.split(" ");
+  const isStringChild = typeof children === "string";
+
+  if ((mode === "chars" || mode === "words") && isStringChild) {
+    const parts = mode === "chars" ? Array.from(children) : children.split(" ");
     return (
-      <Tag ref={ref} className={`inline-block overflow-hidden align-baseline ${className}`}>
+      <Tag
+        ref={ref}
+        className={`inline-block align-baseline ${className}`}
+        {...rest}
+      >
         <span className="inline-flex flex-wrap">
           {parts.map((p, i) => (
-            <span key={i} className="overflow-hidden inline-block">
+            <span key={i} className="overflow-hidden inline-block leading-[0.95]">
               <motion.span
                 className="inline-block"
                 initial={{ y: "110%" }}
@@ -47,16 +58,19 @@ export default function Reveal({
     );
   }
 
-  // block reveal (mask slides up)
+  // block reveal — use <span> wrappers so it's valid inside <p>/headings.
   return (
-    <Tag ref={ref} className={`overflow-hidden ${className}`}>
-      <motion.div
-        initial={{ y: 60, opacity: 0 }}
-        animate={inView ? { y: 0, opacity: 1 } : {}}
-        transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
-      >
-        {children}
-      </motion.div>
+    <Tag ref={ref} className={className} {...rest}>
+      <span className="inline-block overflow-hidden align-baseline w-full">
+        <motion.span
+          className="inline-block w-full"
+          initial={{ y: 60, opacity: 0 }}
+          animate={inView ? { y: 0, opacity: 1 } : {}}
+          transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {children}
+        </motion.span>
+      </span>
     </Tag>
   );
 }

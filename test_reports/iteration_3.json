@@ -1,0 +1,42 @@
+{
+  "summary": "Iteration 3 — retest of two Reveal.jsx fixes from iteration_2. Both bugs are RESOLVED. (1) Hero <h1> now renders 'FORGE IRON' and 'WILL.' at computed fontSize 220px; [data-testid='hero-title'] is in DOM with innerText 'FORGE\\u00A0\\nIRON'. (2) Zero React hydration / HTML-nesting console errors on page load (was 2 in iter2). All new sections (#programs, #features, #equipment, #summer, #services, #about, #join) and their data-testids still render. Join form integration still works (POST /api/leads → join-success shown). Nav anchor scroll (nav-about) scrolls to #about correctly. Backend regression: 9/9 pytest pass (100%).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_api.py",
+    "/app/test_reports/pytest/iteration_3.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Reveal.jsx now correctly falls back to block-reveal when chars/words mode receives a non-string child, and block mode uses <span> wrappers (valid inside <p>/<hN>). Clean, no more silent failures.",
+    "Pillars.jsx still in repo (/app/frontend/src/components/Pillars.jsx) and unused — dead code, recommend deletion (carry-over from iteration_2).",
+    "Hero.jsx still does rAF + scroll listener for parallax (carry-over minor perf flag from iteration_1).",
+    "Hero.jsx targets the second <h1> via the CSS sibling selector `[data-testid='hero-title'] + h1` for the clamp font-size — works but brittle if a sibling is ever inserted between them; consider giving the second h1 its own data-testid (e.g. data-testid='hero-title-secondary') for resilience."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (9/9)", "frontend": "100% — both reported bugs fixed, all sections render, form & nav integration verified, 0 console errors"},
+  "test_credentials": "None — public landing page",
+  "seed_data_creation": "Backend pytest created TEST_-prefixed leads/status (TEST_John Doe, TEST_Jane, TEST_ListSeed, TEST_client). Frontend e2e created 1 lead (TEST_iter3_<ts> / test_iter3_<ts>@example.com).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Iteration 3 confirms Reveal.jsx + Hero.jsx fixes. document.querySelector('[data-testid=hero-title]').innerText === 'FORGE\\u00A0\\nIRON', computed fontSize 220px. Second h1 contains 'WILL.'. 0 console errors / 0 page errors on load. All section data-testids present (programs-section, features-section, equipment-section, summer-offer-section, services-section, about-section, footer, join-section). Form testids remain 'join-input-name|email|phone|goal|message' + 'join-form-submit-button' + 'join-success'. Backend pytest at /app/backend/tests/test_api.py — 9/9 passing.",
+  "rca of the issue": {
+    "hero_title_missing_FIXED": {
+      "previous_root_cause": "Reveal.jsx (mode='words'/'chars') coerced non-string children to '' so Hero passing <span> child rendered nothing.",
+      "applied_fix": "Reveal.jsx now checks `typeof children === 'string'`; if false in chars/words mode, it falls back to block-reveal. Hero.jsx now passes plain strings 'Forge Iron' and 'Will.' and puts data-testid on the Reveal wrapper itself.",
+      "verification": "[data-testid='hero-title'] count=1, innerText='FORGE\\u00A0\\nIRON', fontSize=220px. Second h1 innerText='WILL.'. Visually rendered."
+    },
+    "html_nesting_warnings_FIXED": {
+      "previous_root_cause": "Reveal block-mode rendered <Tag><motion.div>...</motion.div></Tag> which is invalid when Tag is <p>/<hN>.",
+      "applied_fix": "Reveal block-mode now wraps with <span class='inline-block'> + motion.span (inline-block) so it is valid phrasing content inside <p>/<h1>..<h6>.",
+      "verification": "0 console errors and 0 page errors on landing page load (was 2 nesting errors in iter2)."
+    }
+  }
+}
