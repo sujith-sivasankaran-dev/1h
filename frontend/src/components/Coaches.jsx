@@ -82,7 +82,7 @@ export default function Coaches() {
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14 md:mb-20">
           <div>
             <div className="text-[11px] tracking-[0.35em] uppercase text-white/50 mb-4">
-              The coaches
+              Our trainers
             </div>
             <h2 className="font-display text-5xl md:text-7xl lg:text-8xl uppercase text-white leading-[0.9]">
               Led by
@@ -91,8 +91,9 @@ export default function Coaches() {
             </h2>
           </div>
           <p className="text-white/60 max-w-sm text-base leading-relaxed">
-            Our floor is run by coaches who've spent decades under the bar.
-            They know your body. They'll push your limits.
+            Our team of highly qualified trainers is dedicated to helping you achieve your
+            fitness goals. Whether you're a beginner or an experienced athlete, we guide,
+            motivate, and support you every step of the way.
           </p>
         </div>
 

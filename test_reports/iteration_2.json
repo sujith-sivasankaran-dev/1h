@@ -1,0 +1,66 @@
+{
+  "summary": "Iteration 2 — tested both backend (9/9 pytest pass, 100%) and frontend for new sections (Programs, Features, Equipment, SummerOffer, Services, About). Backend regression clean. Frontend renders nearly all new sections correctly with all data-testids present, BUT two real bugs surfaced: (1) Hero <h1> 'Forge Iron' and 'Will.' titles do NOT render at all (Reveal in mode='words' silently drops non-string children — Hero passes a <span data-testid='hero-title'> child), (2) Reveal block-mode produces invalid HTML nesting (<p><div></div></p>, <h2><div>...</div></h2>, <h3><div>...</div></h3>) which triggers React hydration errors in the console on every page load. JoinForm submission still posts to /api/leads successfully. Nav anchors scroll correctly (verified Programs, Features, Trainers, About; Pricing not re-tested due to nav auto-hide on scroll-down — not a bug).",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Hero / Reveal",
+        "issue": "Hero <h1> innerText is EMPTY — 'FORGE IRON' / 'WILL.' titles never render. Root cause: Reveal.jsx (mode='words'/'chars') uses `typeof children === 'string' ? children : ''`. Hero.jsx wraps the title in a <span data-testid='hero-title'>Forge Iron</span> child, so Reveal receives a React element, not a string, and renders empty. Confirmed: document.querySelector('h1').innerText === '', and hero-section innerText contains neither 'FORGE' nor 'WILL'. The data-testid='hero-title' element is not in the DOM either (count=0).",
+        "selector": "[data-testid='hero-section'] h1, [data-testid='hero-title']",
+        "priority": "HIGH"
+      },
+      {
+        "component": "Reveal (block mode) — invalid HTML nesting",
+        "issue": "Reveal in default 'block' mode renders `<Tag><motion.div>{children}</motion.div></Tag>`. When Tag is 'p', 'h2', or 'h3' (phrasing-only elements) and the inner motion.div is rendered, the browser throws React hydration warnings: '<div> cannot be a descendant of <p>' and '<p> cannot contain a nested <div>'. Reproduced on every page load (2 console errors). Affected call sites: Hero.jsx <Reveal as='p'>, Equipment.jsx <Reveal as='p'>, About.jsx <Reveal as='p'> x2, SummerOffer.jsx <Reveal as='p'>, Programs.jsx <Reveal as='p'> and <Reveal as='h3'>{p.headline}</Reveal>. Fix options: (a) change block-mode Reveal to always render an outer <span> (or accept `as` only for valid block containers), (b) when Tag is non-block, render motion.span instead of motion.div, or (c) change the call sites to wrap the motion <p> directly without an inner div.",
+        "selector": "console errors",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Hero",
+        "issues": ["Because of the Reveal-words bug above, the hero currently shows the location chip + paragraph + CTAs but no large 'FORGE IRON / WILL.' display title. Visually the hero looks unfinished / off-balance."]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "FIX Reveal.jsx mode='words'/'chars' to support React-element children (e.g. extract textContent from children, or accept a `text` prop). Currently it silently drops non-string children and the Hero title never renders.",
+    "FIX Reveal.jsx block-mode invalid HTML: when `as` is a phrasing element (p/h1-h6/span), render motion.span instead of motion.div, OR change the call sites to use a valid wrapper. This will clear the 2 hydration console errors fired on every page load.",
+    "After Reveal fix, re-verify [data-testid='hero-title'] is in the DOM and the h1 contains 'Forge Iron'."
+  ],
+  "critical_code_review_comments": [
+    "Reveal.jsx (chars/words mode) silently coerces non-string children to '' — should either render children as-is when not a string, or use React.Children traversal. This silent failure is a code-smell trap.",
+    "Reveal.jsx (block mode) renders <Tag><motion.div>...</motion.div></Tag>; this is valid only when Tag is a block element. With as='p'/'h1-h6' it produces invalid HTML and React hydration warnings. Fix at the component level so call-sites don't have to remember the constraint.",
+    "Pillars.jsx is still in the repo (/app/frontend/src/components/Pillars.jsx) but unused — dead code, recommend deletion.",
+    "Hero.jsx still has a long-running rAF + scroll listener for parallax (was already flagged in iteration_1) — minor perf concern.",
+    "JoinForm.jsx test ids use prefix 'join-input-*' / 'join-form-submit-button' (NOT 'join-name'/'join-email'/'join-submit' as listed in the review request). Either is fine but worth aligning the request/spec with the implementation to avoid downstream test confusion."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (9/9)", "frontend": "~85% — all new sections present and form integration works, but Hero title bug + hydration warnings are real defects"},
+  "test_credentials": "None — public landing page",
+  "seed_data_creation": "Backend pytest created several TEST_-prefixed leads (TEST_John Doe, TEST_Jane, TEST_ListSeed, etc.) and 1 status row TEST_client. Frontend e2e created 1 lead (TEST_iter2 / test_iter2@example.com).",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest at /app/backend/tests/test_api.py (9 tests, all passing). Frontend: All requested data-testids are present except [data-testid='hero-title'] which is dropped by Reveal-words bug. Verified data-testids: hero-section, hero-primary-cta, hero-secondary-cta, hero-scroll-hint, main-nav, nav-(programs|features|trainers|pricing|about|join-cta|mobile-toggle), nav-logo, programs-section, program-girls, program-boys, features-section, feature-(modern-equipment|health-monitoring|group-classes|flexible-hours|weightlifting|specific-muscles|flex-your-muscles|cardio-exercises), equipment-section, brand-(hammer-strength|cybex|precor|hoist|life-fitness|all-american), summer-offer-section, summer-offer-cta, services-section, service-block-(opening-hours|fitness-options|services), about-section, about-cta, footer, join-section, join-form, join-input-name, join-input-email, join-input-phone, join-input-goal, join-input-message, join-error, join-form-submit-button, join-success. NOTE: form testids are 'join-input-*' / 'join-form-submit-button', NOT 'join-name'/'join-submit' as the review request listed. Hero h1 innerText is '' on production. Lenis intercepts wheel — use `element.scrollIntoView()` from page.evaluate for reliable scroll in tests, and avoid clicking nav links after scrolling down because the nav auto-hides on scroll-down.",
+  "rca of the issue": {
+    "hero_title_missing": {
+      "symptom": "Hero shows no big 'FORGE IRON / WILL.' display text. document.querySelector('h1').innerText === ''.",
+      "root_cause": "Reveal.jsx lines 22-24: `const text = typeof children === 'string' ? children : '';` — when Hero passes <span data-testid='hero-title'>Forge Iron</span> as the child of <Reveal as='h1' mode='words'>, `children` is a React element object so `text` becomes empty string and `parts` becomes [''] which renders nothing.",
+      "reproduce": "1) Open https://deadlift-motion.preview.emergentagent.com 2) Inspect hero — no big title visible 3) DevTools: document.querySelector('h1').innerText returns ''.",
+      "fix": "In Reveal.jsx, when mode is 'words'/'chars' and children is not a string, fall back to rendering children as-is (treat as block reveal), or extract text via React.Children + recursion, or change Hero.jsx to pass plain string children and put the data-testid on the Reveal wrapper itself."
+    },
+    "html_nesting_warnings": {
+      "symptom": "2 React console errors on every page load: '<div> cannot be a descendant of <p>' and '<p> cannot contain a nested <div>'.",
+      "root_cause": "Reveal.jsx block-mode renders <Tag><motion.div>...</motion.div></Tag>. When Tag is 'p'/'h2'/'h3' the motion.div is invalid as a descendant of phrasing content.",
+      "fix": "Make block-mode use motion.span (with display:inline-block) when Tag is a phrasing element, or always use a span wrapper, or change the affected call sites."
+    }
+  }
+}

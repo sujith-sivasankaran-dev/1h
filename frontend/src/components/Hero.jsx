@@ -1,39 +1,50 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowDown, MapPin } from "lucide-react";
+import Reveal from "./Reveal";
 
 const HERO_IMAGE =
   "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=2400&q=85";
 
 export default function Hero() {
-  const scrollToNext = () => {
-    document.querySelector("#pillars")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+  const imgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const titleY = useTransform(scrollYProgress, [0, 1], [0, -80]);
+  const titleOpacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 1, 0]);
+  const dimOpacity = useTransform(scrollYProgress, [0, 1], [0.55, 0.85]);
+
+  const scrollToNext = () =>
+    document.querySelector("#programs")?.scrollIntoView({ behavior: "smooth" });
 
   return (
     <section
       id="top"
+      ref={ref}
       className="relative w-full h-screen overflow-hidden bg-black"
       data-testid="hero-section"
     >
-      {/* Image */}
       <motion.img
         src={HERO_IMAGE}
-        alt="Athlete lifting heavy in a dimly lit strength gym"
+        alt="Athlete training in a dimly lit strength gym"
+        style={{ y: imgY, scale: imgScale }}
         initial={{ scale: 1.15 }}
         animate={{ scale: 1 }}
-        transition={{ duration: 2.4, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 2.6, ease: [0.22, 1, 0.36, 1] }}
         className="absolute inset-0 w-full h-full object-cover"
         data-testid="hero-image"
       />
 
-      {/* Dark overlay for legibility */}
-      <div className="absolute inset-0 bg-black/55 pointer-events-none" />
+      <motion.div
+        style={{ opacity: dimOpacity }}
+        className="absolute inset-0 bg-black pointer-events-none"
+      />
 
-      {/* Vignette */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.85)_100%)]" />
-
-      {/* Bottom blend into next section */}
       <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-b from-transparent to-[#0a0a0a]" />
 
       {/* Top badge */}
@@ -45,40 +56,68 @@ export default function Hero() {
       >
         <span className="w-2 h-2 bg-[#e50914] rounded-full animate-pulse" />
         <span className="text-[11px] tracking-[0.35em] uppercase text-white/80">
-          Live Heavy · Train Hard
+          The One H Fitness Studio
         </span>
       </motion.div>
 
-      {/* Title */}
-      <div className="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="font-display text-white leading-[0.82] uppercase pointer-events-none"
-          style={{ fontSize: "clamp(64px, 14vw, 220px)" }}
-          data-testid="hero-title"
-        >
-          Forge <span className="text-[#e50914]">Iron</span>
-          <br />
-          Will.
-        </motion.h1>
+      {/* Location chip */}
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.75 }}
+        className="absolute top-24 md:top-28 right-6 md:right-10 hidden md:flex items-center gap-2 text-white/80"
+      >
+        <MapPin size={14} className="text-[#e50914]" />
+        <span className="text-[11px] tracking-[0.3em] uppercase">Kilpauk · Chennai</span>
+      </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.85 }}
+      <motion.div
+        style={{ y: titleY, opacity: titleOpacity }}
+        className="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center"
+      >
+        <Reveal
+          as="h1"
+          mode="words"
+          stagger={0.08}
+          className="font-display text-white leading-[0.82] uppercase pointer-events-none"
+        >
+          <span
+            className="block"
+            style={{ fontSize: "clamp(64px, 14vw, 220px)" }}
+            data-testid="hero-title"
+          >
+            Forge Iron
+          </span>
+        </Reveal>
+        <Reveal
+          as="div"
+          mode="words"
+          stagger={0.08}
+          delay={0.3}
+          className="font-display text-[#e50914] leading-[0.82] uppercase pointer-events-none"
+        >
+          <span
+            className="block"
+            style={{ fontSize: "clamp(64px, 14vw, 220px)" }}
+          >
+            Will.
+          </span>
+        </Reveal>
+
+        <Reveal
+          as="p"
+          delay={0.6}
           className="mt-8 max-w-xl text-white/70 text-base md:text-lg"
         >
-          1H FITNESS is a performance gym built for people who show up —
+          A performance gym in Kilpauk, Chennai — built for people who show up,
           even when it's hard. One hour. Zero excuses.
-        </motion.p>
+        </Reveal>
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 1.1 }}
-          className="mt-10 flex items-center gap-4"
+          transition={{ duration: 0.9, delay: 1.0 }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-4"
         >
           <a
             href="#join"
@@ -103,14 +142,13 @@ export default function Hero() {
             See Membership
           </a>
         </motion.div>
-      </div>
+      </motion.div>
 
-      {/* Scroll hint */}
       <motion.button
         onClick={scrollToNext}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 1.6 }}
+        transition={{ duration: 1, delay: 1.4 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/70 hover:text-white transition-colors"
         aria-label="Scroll down"
         data-testid="hero-scroll-hint"

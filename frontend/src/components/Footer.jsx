@@ -1,11 +1,10 @@
 import React from "react";
-import { Instagram, Youtube, Twitter, MapPin } from "lucide-react";
+import { Instagram, Youtube, Twitter, MapPin, Phone, Mail } from "lucide-react";
 
 export default function Footer() {
   return (
     <footer className="bg-black border-t border-white/10 py-16" data-testid="footer">
       <div className="max-w-[1400px] mx-auto px-6 md:px-10">
-        {/* Giant brand mark */}
         <div className="font-display leading-[0.8] text-white uppercase text-[18vw] md:text-[14vw] lg:text-[13vw] overflow-hidden border-b border-white/10 pb-6 mb-12">
           1H FITNESS<span className="text-[#e50914]">.</span>
         </div>
@@ -16,24 +15,28 @@ export default function Footer() {
             <div className="flex items-start gap-3 text-white/80 text-sm">
               <MapPin size={16} className="text-[#e50914] mt-0.5 shrink-0" />
               <div>
-                24 Anvil Lane<br />
-                Brooklyn, NY 11231
+                The One H Fitness Studio
+                <br />
+                Kilpauk, Chennai — 600010
               </div>
             </div>
           </div>
           <div>
             <div className="text-[11px] tracking-[0.3em] uppercase text-white/50 mb-4">Hours</div>
             <ul className="text-white/80 text-sm space-y-1">
-              <li>Mon — Fri · 05:00 – 23:00</li>
-              <li>Sat — Sun · 07:00 – 21:00</li>
-              <li>Members · 24/7</li>
+              <li>Mon — Sat · 5:30 PM – 11:00 PM</li>
+              <li>Sunday · 7:00 AM – 2:00 PM</li>
             </ul>
           </div>
           <div>
             <div className="text-[11px] tracking-[0.3em] uppercase text-white/50 mb-4">Contact</div>
-            <ul className="text-white/80 text-sm space-y-1">
-              <li>hello@1hfitness.co</li>
-              <li>+1 (917) 555 — 0001</li>
+            <ul className="text-white/80 text-sm space-y-2">
+              <li className="flex items-center gap-2">
+                <Mail size={14} className="text-[#e50914]" /> hello@1hfitness.in
+              </li>
+              <li className="flex items-center gap-2">
+                <Phone size={14} className="text-[#e50914]" /> +91 44 000 — 0001
+              </li>
             </ul>
           </div>
           <div>
@@ -68,7 +71,7 @@ export default function Footer() {
         </div>
 
         <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 text-[11px] tracking-[0.25em] uppercase text-white/40">
-          <div>© {new Date().getFullYear()} 1H Fitness — All rights reserved.</div>
+          <div>© {new Date().getFullYear()} The One H Fitness Studio — Kilpauk, Chennai</div>
           <div className="flex gap-6">
             <a href="#" className="hover:text-white transition-colors">Privacy</a>
             <a href="#" className="hover:text-white transition-colors">Terms</a>

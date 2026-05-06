@@ -6,11 +6,16 @@ import "@/App.css";
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
-import Pillars from "@/components/Pillars";
+import Programs from "@/components/Programs";
+import Features from "@/components/Features";
 import Stats from "@/components/Stats";
+import Equipment from "@/components/Equipment";
 import Coaches from "@/components/Coaches";
 import Pricing from "@/components/Pricing";
+import SummerOffer from "@/components/SummerOffer";
 import Testimonials from "@/components/Testimonials";
+import About from "@/components/About";
+import Services from "@/components/Services";
 import JoinForm from "@/components/JoinForm";
 import Footer from "@/components/Footer";
 
@@ -21,11 +26,16 @@ const Home = () => {
       <main>
         <Hero />
         <Marquee />
-        <Pillars />
+        <Programs />
+        <Features />
         <Stats />
+        <Equipment />
         <Coaches />
         <Pricing />
+        <SummerOffer />
         <Testimonials />
+        <About />
+        <Services />
         <JoinForm />
       </main>
       <Footer />

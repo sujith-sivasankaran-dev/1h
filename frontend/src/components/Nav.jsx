@@ -3,10 +3,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { label: "Programs", href: "#pillars" },
-  { label: "Coaches", href: "#coaches" },
+  { label: "Programs", href: "#programs" },
+  { label: "Features", href: "#features" },
+  { label: "Trainers", href: "#coaches" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Stories", href: "#testimonials" },
+  { label: "About", href: "#about" },
 ];
 
 export default function Nav() {
