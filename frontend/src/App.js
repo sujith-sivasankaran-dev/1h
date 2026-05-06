@@ -10,7 +10,6 @@ import Programs from "@/components/Programs";
 import Features from "@/components/Features";
 import Stats from "@/components/Stats";
 import Equipment from "@/components/Equipment";
-import Coaches from "@/components/Coaches";
 import Pricing from "@/components/Pricing";
 import SummerOffer from "@/components/SummerOffer";
 import Testimonials from "@/components/Testimonials";
@@ -30,7 +29,6 @@ const Home = () => {
         <Features />
         <Stats />
         <Equipment />
-        <Coaches />
         <Pricing />
         <SummerOffer />
         <Testimonials />
