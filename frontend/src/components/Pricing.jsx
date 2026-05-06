@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Check, Crown } from "lucide-react";
+import { Crown } from "lucide-react";
 
 const tiers = [
   {
@@ -147,18 +147,9 @@ export default function Pricing() {
                   <div className="h-[29px] mb-5" aria-hidden />
                 )}
 
-                <p className="text-white/65 text-sm leading-relaxed mb-6 min-h-[48px]">
+                <p className="text-white/65 text-sm leading-relaxed mb-8 min-h-[48px] flex-1">
                   {t.pitch}
                 </p>
-
-                <ul className="space-y-3 mb-8 flex-1">
-                  {t.perks.map((p) => (
-                    <li key={p} className="flex items-start gap-3 text-white/85 text-sm">
-                      <Check size={14} className="text-[#e50914] mt-1 shrink-0" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
 
                 <a
                   href="#join"
