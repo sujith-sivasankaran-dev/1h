@@ -3,8 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, MapPin } from "lucide-react";
 import Reveal from "./Reveal";
 
-const HERO_IMAGE =
-  "https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=2400&q=85";
+const HERO_IMAGE = "https://onehfitness.com/img/gallery/g1.jpg";
 
 export default function Hero() {
   const ref = useRef(null);

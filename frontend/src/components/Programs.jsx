@@ -49,11 +49,11 @@ function ProgramCard({ p, idx }) {
           className="absolute inset-0 w-full h-full object-cover grayscale-[40%] group-hover:grayscale-0 transition-[filter] duration-[1400ms]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-        <div className="absolute top-5 left-5 flex items-center gap-3">
-          <span className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white/80">
-            <p.Icon size={16} />
+        <div className="absolute top-5 left-5 flex items-center gap-3 bg-black/55 backdrop-blur-md border border-white/10 pl-2 pr-4 py-2">
+          <span className="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center text-white shrink-0">
+            <p.Icon size={15} />
           </span>
-          <span className="text-[11px] tracking-[0.35em] uppercase text-white/80">
+          <span className="text-[11px] tracking-[0.3em] uppercase text-white font-semibold">
             {p.label}
           </span>
         </div>

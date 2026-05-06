@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Reveal from "./Reveal";
 
 export default function SummerOffer() {
@@ -46,16 +46,6 @@ export default function SummerOffer() {
 
           <div className="relative z-10 flex flex-col lg:flex-row gap-10 lg:gap-16 items-start lg:items-center">
             <div className="flex-1">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7 }}
-                className="inline-flex items-center gap-2 bg-[#e50914]/15 border border-[#e50914]/40 text-[#e50914] text-[10px] tracking-[0.35em] uppercase font-bold px-4 py-2 mb-8"
-              >
-                <Sparkles size={12} /> Special Offer
-              </motion.div>
-
               <Reveal
                 as="h2"
                 mode="words"
